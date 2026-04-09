@@ -13,6 +13,7 @@ public abstract class Drive {
     protected ArrayList<SimulationRequest> arrivedRequests;
     protected int realTimeRequestsToHandle;
     protected int currentTime;
+    protected boolean handleIfMet;
 
     public Drive(int numberOfBlocks, int head, ArrayList<SimulationRequest> requests) {
         this.numberOfBlocks = numberOfBlocks;
@@ -23,11 +24,12 @@ public abstract class Drive {
         this.totalHeadMovement = 0;
         this.realTimeRequestsToHandle = 0;
         this.currentTime = 0;
+        this.handleIfMet = false;
     }
 
-    public int handleRequests() {
+    public void handleRequests() {
         while(!allRequests.isEmpty() || !arrivedRequests.isEmpty()) {
-            handleCurrent();
+            handleMet();
 
             if(head == 1 || head == numberOfBlocks) {
                 target = locateTarget();
@@ -44,7 +46,9 @@ public abstract class Drive {
                 target = locateTarget();
             }
 
-            handleIfMet();
+            if(handleIfMet) {
+                handleMet();
+            }
 
             if(!arrivedRequests.isEmpty() && target != -1) {
                 if (target < head) {
@@ -57,23 +61,18 @@ public abstract class Drive {
             }
 
             currentTime++;
-
-            System.out.println(head + " " + target);
         }
-
-        return totalHeadMovement;
     }
 
     protected abstract int locateTarget();
 
-    protected abstract void handleIfMet();
-
-    protected void handleCurrent() {
+    protected void handleMet() {
         boolean handled = false;
         int idx = 0;
 
         while(idx < arrivedRequests.size()) {
             if(arrivedRequests.get(idx).getBlockNumber() == head) {
+                arrivedRequests.get(idx).setHandled(true);
                 if(arrivedRequests.get(idx).isRealTime()) {
                     realTimeRequestsToHandle--;
                 }

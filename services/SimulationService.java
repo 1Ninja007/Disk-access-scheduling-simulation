@@ -1,12 +1,12 @@
 package services;
 
+import algorithms.realtime.FDSCAN;
 import repositories.SimulationRequest;
 import algorithms.CSCAN;
 import algorithms.FCFS;
 import algorithms.SCAN;
 import algorithms.SSTF;
 import algorithms.realtime.EDF;
-import algorithms.realtime.FDSCAN;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,9 +64,9 @@ public class SimulationService {
         for (int i = 0; i < requestsNumber; i++) {
             requests.add(new SimulationRequest(rand.nextInt(arrivalRange + 1), rand.nextInt(blocksNumber) + 1, 0, false));
 
-            if(rand.nextInt(101) < realTimeRequestsChance) {
+            if(rand.nextInt(101) <= realTimeRequestsChance) {
                 requests.get(i).setIsRealTime(true);
-                requests.get(i).setDeadline(rand.nextInt(deadlineRange) + minDeadline);
+                requests.get(i).setDeadline(rand.nextInt(deadlineRange) + minDeadline + requests.get(i).getArrivalTime());
             }
         }
 

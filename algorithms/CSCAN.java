@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class CSCAN extends Drive {
     public CSCAN(int blocksNumber, int head, ArrayList<SimulationRequest> requests) {
         super(blocksNumber, head, requests);
+        handleIfMet = true;
     }
 
     @Override
@@ -18,10 +19,5 @@ public class CSCAN extends Drive {
         }
 
         return numberOfBlocks;
-    }
-
-    @Override
-    protected void handleIfMet() {
-        arrivedRequests.removeIf(r -> head == r.getBlockNumber());
     }
 }

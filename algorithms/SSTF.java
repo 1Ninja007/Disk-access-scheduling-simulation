@@ -9,6 +9,7 @@ import java.util.Comparator;
 public class SSTF extends Drive {
     public SSTF(int blocksNumber, int head, ArrayList<SimulationRequest> requests) {
         super(blocksNumber, head, requests);
+        handleIfMet = false;
     }
 
     @Override
@@ -21,7 +22,4 @@ public class SSTF extends Drive {
 
         return arrivedRequests.getFirst().getBlockNumber();
     }
-
-    @Override
-    protected void handleIfMet() {}
 }

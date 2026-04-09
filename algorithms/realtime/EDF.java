@@ -1,21 +1,23 @@
 package algorithms.realtime;
 
+import algorithms.FCFS;
 import services.Drive;
 import repositories.SimulationRequest;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 
-public class EDF extends Drive {
+public class EDF extends FCFS {
     private final int deadlineRange;
 
     public EDF(int blocksNumber, int head, ArrayList<SimulationRequest> requests, int deadlineRange) {
         super(blocksNumber, head, requests);
         this.deadlineRange = deadlineRange;
+        handleIfMet = false;
     }
 
     @Override
-    protected int locateTarget() {
+    public int locateTarget() {
         if(arrivedRequests.isEmpty()) return -1;
 
         if(realTimeRequestsToHandle > 0) {
@@ -30,9 +32,6 @@ public class EDF extends Drive {
             arrivedRequests.sort(Comparator.comparingInt(SimulationRequest::getArrivalTime));
         }
 
-        return arrivedRequests.getFirst().getBlockNumber();
+        return super.locateTarget();
     }
-
-    @Override
-    protected void handleIfMet() {}
 }

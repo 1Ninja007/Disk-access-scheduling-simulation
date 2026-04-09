@@ -8,15 +8,13 @@ import java.util.ArrayList;
 public class FCFS extends Drive {
     public FCFS(int blocksNumber, int head, ArrayList<SimulationRequest> requests) {
         super(blocksNumber, head, requests);
+        handleIfMet = false;
     }
 
     @Override
-    protected int locateTarget() {
+    public int locateTarget() {
         if(arrivedRequests.isEmpty()) return -1;
 
         return arrivedRequests.getFirst().getBlockNumber();
     }
-
-    @Override
-    protected void handleIfMet() {}
 }

@@ -11,21 +11,18 @@ public class SCAN extends Drive {
     public SCAN(int blocksNumber, int head, ArrayList<SimulationRequest> requests, int currentDirection) {
         super(blocksNumber, head, requests);
         this.currentDirection = currentDirection;
+        handleIfMet = true;
     }
 
     @Override
-    protected int locateTarget() {
+    public int locateTarget() {
         if(head == 1) {
             currentDirection = numberOfBlocks;
         }
         else if(head == numberOfBlocks) {
             currentDirection = 1;
         }
-        return currentDirection;
-    }
 
-    @Override
-    protected void handleIfMet() {
-        arrivedRequests.removeIf(r -> head == r.getBlockNumber());
+        return currentDirection;
     }
 }

@@ -50,4 +50,8 @@ public class SimulationRequest {
     public boolean isHandled() {
         return handled;
     }
+
+    public void setHandled(boolean handled) {
+        this.handled = handled;
+    }
 }
